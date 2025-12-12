@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nusantara Explorer - Peta Budaya Indonesia</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+     crossorigin=""/>
+</head>
+<body>
+    <!-- Landing Page -->
+    <div id="landingPage" class="landing-page active">
+        <div class="landing-overlay">
+            <div class="landing-content">
+                <!-- Logo dan Judul -->
+                <div class="landing-logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-globe-asia"></i>
+                    </div>
+                    <h1 class="logo-title">Nusantara<span>Explorer</span></h1>
+                    <p class="logo-subtitle">Portal Interaktif Budaya Indonesia</p>
+                </div>
+                
+                <!-- Konten Utama -->
+                <div class="landing-main">
+                    <h2 class="landing-headline">
+                        Jelajahi <span class="highlight">Keindahan Budaya</span><br>
+                        dari Sabang sampai Merauke
+                    </h2>
+                    
+                    <p class="landing-description">
+                        Temukan kekayaan 1.300 suku bangsa, 700 bahasa daerah, dan warisan budaya tak ternilai 
+                        yang tersebar di seluruh Nusantara melalui peta interaktif kami.
+                    </p>
+                    
+                    <!-- Statistik Cepat -->
+                    <div class="landing-stats">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>1,300+</h3>
+                                <p>Suku Bangsa</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-language"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>700+</h3>
+                                <p>Bahasa Daerah</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-utensils"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>5,000+</h3>
+                                <p>Kuliner Tradisional</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-landmark"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>17</h3>
+                                <p>Warisan UNESCO</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Tombol Mulai -->
+                    <button id="startJourney" class="cta-button">
+                        <span class="cta-text">Mulai Jelajah Budaya</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                    
+                    <!-- Shortcut Cepat -->
+                    <div class="shortcut-grid">
+                        <h3 class="shortcut-title">Jelajahi Cepat:</h3>
+                        <div class="shortcut-buttons">
+                            <button class="shortcut-btn" data-island="bali">
+                                <i class="fas fa-umbrella-beach"></i>
+                                <span>Budaya Bali</span>
+                            </button>
+                            <button class="shortcut-btn" data-island="jawa">
+                                <i class="fas fa-gopuram"></i>
+                                <span>Keraton Jawa</span>
+                            </button>
+                            <button class="shortcut-btn" data-island="sumatera">
+                                <i class="fas fa-drum"></i>
+                                <span>Tari Sumatera</span>
+                            </button>
+                            <button class="shortcut-btn" data-island="kalimantan">
+                                <i class="fas fa-mountain"></i>
+                                <span>Suku Dayak</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Footer Landing -->
+                <div class="landing-footer">
+                    <p class="footer-text">
+                        <i class="fas fa-info-circle"></i>
+                        Data budaya dikumpulkan dari Kementerian Pendidikan dan Kebudayaan RI
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Halaman Peta -->
+    <div id="mapPage" class="map-page">
+        <!-- Header -->
+        <header class="map-header">
+            <div class="header-container">
+                <button id="backToHome" class="home-btn">
+                    <i class="fas fa-home"></i>
+                    <span>Beranda</span>
+                </button>
+                
+                <div class="header-title">
+                    <h1><i class="fas fa-map-marked-alt"></i> Peta Budaya Indonesia</h1>
+                    <p>Klik titik di peta untuk melihat detail budaya daerah</p>
+                </div>
+                
+                <button id="toggleFilter" class="filter-btn">
+                    <i class="fas fa-sliders-h"></i>
+                    <span>Filter</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Filter Panel -->
+        <div id="filterPanel" class="filter-panel">
+            <div class="filter-header">
+                <h3><i class="fas fa-filter"></i> Filter Budaya</h3>
+                <button id="closeFilter" class="close-filter">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="filter-content">
+                <div class="filter-category">
+                    <h4>Kategori Budaya</h4>
+                    <div class="category-grid">
+                        <button class="category-btn active" data-category="all">
+                            <i class="fas fa-globe-asia"></i>
+                            <span>Semua</span>
+                        </button>
+                        <button class="category-btn" data-category="kuliner">
+                            <i class="fas fa-utensils"></i>
+                            <span>Kuliner</span>
+                        </button>
+                        <button class="category-btn" data-category="tarian">
+                            <i class="fas fa-user-circle"></i>
+                            <span>Tarian</span>
+                        </button>
+                        <button class="category-btn" data-category="musik">
+                            <i class="fas fa-music"></i>
+                            <span>Musik</span>
+                        </button>
+                        <button class="category-btn" data-category="adat">
+                            <i class="fas fa-landmark"></i>
+                            <span>Tradisi</span>
+                        </button>
+                        <button class="category-btn" data-category="pakaian">
+                            <i class="fas fa-tshirt"></i>
+                            <span>Pakaian</span>
+                        </button>
+                        <button class="category-btn" data-category="rumah">
+                            <i class="fas fa-home"></i>
+                            <span>Rumah Adat</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="filter-region">
+                    <h4>Pulau</h4>
+                    <div class="region-grid">
+                        <button class="region-btn active" data-region="all">
+                            <span>Semua Pulau</span>
+                        </button>
+                        <button class="region-btn" data-region="sumatera">
+                            <span>Sumatera</span>
+                        </button>
+                        <button class="region-btn" data-region="jawa">
+                            <span>Jawa</span>
+                        </button>
+                        <button class="region-btn" data-region="bali">
+                            <span>Bali & Nusa Tenggara</span>
+                        </button>
+                        <button class="region-btn" data-region="kalimantan">
+                            <span>Kalimantan</span>
+                        </button>
+                        <button class="region-btn" data-region="sulawesi">
+                            <span>Sulawesi</span>
+                        </button>
+                        <button class="region-btn" data-region="papua">
+                            <span>Papua & Maluku</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Tombol Artikel per Pulau -->
+                <div class="region-articles">
+                    <h4>Artikel Budaya per Pulau</h4>
+                    <div class="article-buttons">
+                        <button class="article-region-btn" data-region="sumatera">
+                            <i class="fas fa-book"></i>
+                            <span>Baca Artikel Sumatera</span>
+                        </button>
+                        <button class="article-region-btn" data-region="jawa">
+                            <i class="fas fa-book"></i>
+                            <span>Baca Artikel Jawa</span>
+                        </button>
+                        <button class="article-region-btn" data-region="kalimantan">
+                            <i class="fas fa-book"></i>
+                            <span>Baca Artikel Kalimantan</span>
+                        </button>
+                        <button class="article-region-btn" data-region="papua">
+                            <i class="fas fa-book"></i>
+                            <span>Baca Artikel Papua</span>
+                        </button>
+                        <button class="article-region-btn" data-region="sulawesi">
+                            <i class="fas fa-book"></i>
+                            <span>Baca Artikel Sulawesi</span>
+                        </button>
+                        <button class="article-region-btn" data-region="bali">
+                            <i class="fas fa-book"></i>
+                            <span>Baca Artikel Bali</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="filter-info">
+                    <p><i class="fas fa-lightbulb"></i> Pilih filter atau klik tombol artikel untuk melihat budaya lengkap</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Konten Utama -->
+        <main class="main-content">
+            <!-- Container Peta Landscape -->
+            <div class="map-container-landscape">
+                <!-- Leaflet Map Container -->
+                <div id="leafletMap" class="leaflet-map"></div>
+                
+                <!-- Overlay Kontrol Peta -->
+                <div class="map-controls">
+                    <button id="zoomIn" class="map-control-btn">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                    <button id="zoomOut" class="map-control-btn">
+                        <i class="fas fa-minus"></i>
+                    </button>
+                    <button id="resetMap" class="map-control-btn">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                </div>
+                
+                <!-- Marker Info -->
+                <div id="markerInfo" class="marker-info">
+                    <div class="marker-header">
+                        <h3 id="markerTitle">Nama Daerah</h3>
+                        <button id="closeMarkerInfo" class="close-marker">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div id="markerContent" class="marker-content">
+                        <!-- Konten akan diisi oleh JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel Bawah: Legenda dan Statistik -->
+            <div class="bottom-panel">
+                <!-- Legenda -->
+                <div class="legend-section">
+                    <h3><i class="fas fa-key"></i> Legenda Titik Budaya</h3>
+                    <div class="legend-items">
+                        <div class="legend-item">
+                            <div class="legend-marker" style="background-color: #e74c3c;">
+                                <i class="fas fa-utensils"></i>
+                            </div>
+                            <span>Kuliner Tradisional</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-marker" style="background-color: #3498db;">
+                                <i class="fas fa-user-circle"></i>
+                            </div>
+                            <span>Tarian Daerah</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-marker" style="background-color: #2ecc71;">
+                                <i class="fas fa-music"></i>
+                            </div>
+                            <span>Alat Musik</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-marker" style="background-color: #f39c12;">
+                                <i class="fas fa-landmark"></i>
+                            </div>
+                            <span>Tradisi Adat</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-marker" style="background-color: #9b59b6;">
+                                <i class="fas fa-tshirt"></i>
+                            </div>
+                            <span>Pakaian Adat</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-marker" style="background-color: #1abc9c;">
+                                <i class="fas fa-home"></i>
+                            </div>
+                            <span>Rumah Adat</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Statistik -->
+                <div class="stats-section">
+                    <h3><i class="fas fa-chart-bar"></i> Statistik Budaya</h3>
+                    <div class="stats-grid">
+                        <div class="stat-card-small">
+                            <div class="stat-icon-small">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="stat-content-small">
+                                <h4 id="totalMarkers">30</h4>
+                                <p>Titik Budaya</p>
+                            </div>
+                        </div>
+                        <div class="stat-card-small">
+                            <div class="stat-icon-small">
+                                <i class="fas fa-images"></i>
+                            </div>
+                            <div class="stat-content-small">
+                                <h4>300+</h4>
+                                <p>Foto & Gambar</p>
+                            </div>
+                        </div>
+                        <div class="stat-card-small">
+                            <div class="stat-icon-small">
+                                <i class="fas fa-video"></i>
+                            </div>
+                            <div class="stat-content-small">
+                                <h4>150+</h4>
+                                <p>Video Budaya</p>
+                            </div>
+                        </div>
+                        <div class="stat-card-small">
+                            <div class="stat-icon-small">
+                                <i class="fas fa-book"></i>
+                            </div>
+                            <div class="stat-content-small">
+                                <h4>500+</h4>
+                                <p>Artikel Budaya</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="actions-section">
+                    <h3><i class="fas fa-bolt"></i> Akses Cepat</h3>
+                    <div class="action-buttons">
+                        <button id="exploreAll" class="action-btn">
+                            <i class="fas fa-compass"></i>
+                            <span>Jelajahi Semua</span>
+                        </button>
+                        <button id="randomCulture" class="action-btn">
+                            <i class="fas fa-random"></i>
+                            <span>Budaya Acak</span>
+                        </button>
+                        <button id="saveTour" class="action-btn">
+                            <i class="fas fa-bookmark"></i>
+                            <span>Simpan Tur</span>
+                        </button>
+                        <button id="shareMap" class="action-btn">
+                            <i class="fas fa-share-alt"></i>
+                            <span>Bagikan</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="map-footer">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p>&copy; 2024 Nusantara Explorer - Platform Budaya Indonesia</p>
+                    <p>Dikembangkan untuk melestarikan warisan budaya Nusantara</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#" class="footer-link"><i class="fas fa-question-circle"></i> Bantuan</a>
+                    <a href="#" class="footer-link"><i class="fas fa-book"></i> Referensi</a>
+                    <a href="#" class="footer-link"><i class="fas fa-envelope"></i> Kontak</a>
+                    <a href="#" class="footer-link"><i class="fab fa-github"></i> GitHub</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Modal Artikel -->
+    <div id="articleModal" class="article-modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <button id="closeModal" class="modal-close">
+                <i class="fas fa-times"></i>
+            </button>
+            <div id="modalBody" class="modal-body">
+                <!-- Konten artikel akan diisi oleh JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Artikel per Pulau -->
+    <div id="regionModal" class="article-modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <button id="closeRegionModal" class="modal-close">
+                <i class="fas fa-times"></i>
+            </button>
+            <div id="regionModalBody" class="modal-body">
+                <!-- Konten artikel pulau akan diisi oleh JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+     crossorigin=""></script>
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
